@@ -39,7 +39,21 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:s
 .hero-shoe{position:relative;z-index:1;width:min(920px,88vw);margin:0 auto -2vw;animation:float 7s ease-in-out infinite}
 .hero-shoe img{width:100%;height:auto;border-radius:14px;box-shadow:0 42px 60px rgba(30,23,16,.30)}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-14px) rotate(.4deg)}}
-@media (prefers-reduced-motion:reduce){.hero-shoe{animation:none}}
+.hero-shoe{transform-style:preserve-3d;will-change:transform}
+.hero-shoe.swap img{animation:shoeSwap .65s cubic-bezier(.22,1,.36,1)}
+@keyframes shoeSwap{0%{transform:scale(1.06,.92) rotate(-2deg);opacity:0}35%{transform:scale(.96,1.05) rotate(1deg);opacity:1}65%{transform:scale(1.02,.98)}100%{transform:scale(1);opacity:1}}
+.hero-title .line{display:block;overflow:hidden}
+.hero-title .line>span{display:inline-block;transform:translateY(110%);transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.hero-title.loaded .line>span{transform:none}
+.hero-title .line:nth-child(2)>span{transition-delay:.12s}
+.price-pop{animation:pricePop .4s ease}
+@keyframes pricePop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+.rv-left{transform:translateX(-36px)}
+.rv-right{transform:translateX(36px)}
+.rv-left.in,.rv-right.in{transform:none}
+@media (prefers-reduced-motion:reduce){.hero-shoe{animation:none}.hero-shoe.swap img{animation:none}.rv{opacity:1;transform:none;transition:none}}
 .hero-title{position:relative;z-index:0;font-size:clamp(64px,13.5vw,218px);text-align:center;white-space:nowrap;letter-spacing:.005em}
 .hero-title .row2{display:block;color:transparent;-webkit-text-stroke:2px var(--ink)}
 .hero-title .row2 em{font-style:normal;color:var(--accent);-webkit-text-stroke:0}
@@ -149,7 +163,7 @@ footer{border-top:1px solid var(--ink);padding:44px 0 56px}
   <div class="hero-shoe">
     <img id="heroImg" src="https://www.sneakerfiles.com/wp-content/uploads/2025/12/one-piece-nike-air-max-plus-gomu-gomu-IR0968-500-1-1024x725.jpg" alt="Nike Air Max Plus Gomu Gomu — Space Purple and Atomic Green, the Hito Hito no Mi, Model: Nika colourway">
   </div>
-  <h1 class="hero-title display">Hito Hito<br><span class="row2">Model: <em>Nika</em></span></h1>
+  <h1 class="hero-title display" id="heroTitle"><span class="line"><span>Hito Hito</span></span><span class="line row2"><span>Model: <em>Nika</em></span></span></h1>
   <p class="hero-sub">Luffy's fruit was never just rubber. The Gum-Gum Fruit is the <strong>Hito Hito no Mi, Model: Nika</strong> — the Sun God, the warrior of liberation. Space purple and atomic green, with the Devil Fruit's swirls pressed into the upper.</p>
   <div class="buybar" id="buybar">
     <div class="price"><small id="priceLabel">Hito Hito no Mi, Model: Nika · $180</small><span id="priceVal">$180</span></div>
@@ -161,14 +175,14 @@ footer{border-top:1px solid var(--ink);padding:44px 0 56px}
 
 <!-- 02 THE FRUITS -->
 <section class="fruits"><div class="wrap">
-  <div class="fruits-head">
+  <div class="fruits-head rv">
     <div>
       <p class="eyebrow"><b>Devil Fruits</b> · Four powers, one silhouette</p>
       <h2 class="display">Pick your fruit</h2>
     </div>
     <p style="max-width:340px;font-size:15px;line-height:1.6;color:var(--muted)">Three of these really dropped in September 2026. The fourth — Chopper's Hito Hito — is a fan concept, imagined the way Nike re-tooled the other three.</p>
   </div>
-  <div class="fruit-list" id="fruitList">
+  <div class="fruit-list rv" id="fruitList">
     <button class="fruit on" type="button" data-fruit="gomu" style="--c:#7B4BD6">
       <span class="tag">Real</span><span class="dot"></span>
       <h3>Hito Hito no Mi, Model: Nika</h3><p>Luffy's fruit. Space purple and atomic green — the Sun God, stretched to the limit.</p>
@@ -194,11 +208,11 @@ footer{border-top:1px solid var(--ink);padding:44px 0 56px}
 
 <!-- 03 THE FRUIT STORY -->
 <section class="story wrap">
-  <figure>
+  <figure class="rv rv-left">
     <img src="https://www.sneakerfiles.com/wp-content/uploads/2025/12/one-piece-nike-air-max-plus-gomu-gomu-IR0968-500-1024x725.jpg" alt="Pair of Nike Air Max Plus Gomu Gomu sneakers, Space Purple and Atomic Green">
     <figcaption>Air Max Plus “Gomu Gomu” — Space Purple / Atomic Green. Photo: Sneaker Files.</figcaption>
   </figure>
-  <div>
+  <div class="rv rv-right">
     <p class="eyebrow"><b>The fruit</b> · Monkey D. Luffy</p>
     <h2 class="display">The fruit<br>that was<br>never rubber</h2>
     <p>Luffy ate the Gum-Gum Fruit as a kid and his body turned to rubber. Eight hundred episodes later, the truth came out: it was never a rubber fruit at all. It's the <strong>Hito Hito no Mi, Model: Nika</strong> — a Mythical Zoan, the fruit of the Sun God Nika, the warrior of liberation. When Luffy awakens it, his hair turns white, his laugh turns into the drums of liberation, and the fight turns into a cartoon.</p>
@@ -216,10 +230,10 @@ footer{border-top:1px solid var(--ink);padding:44px 0 56px}
   <p class="eyebrow"><b>Details</b> · What makes it a Plus</p>
   <h2 class="display">Built like the real ones</h2>
   <p class="lede">Nike re-tooled the Air Max Plus upper for the One Piece collection — new patterns, new colours, same Tuned Air underneath. Every detail below is on the real shoe.</p>
-  <div class="spec"><span class="n">01</span><h3>Re-tooled upper</h3><p>The wavy TPU cage and mesh from the 1998 original, re-cut for the collection with a new tonal blocking — here in tan, pink and blue.</p></div>
-  <div class="spec"><span class="n">02</span><h3>Tuned Air</h3><p>Visible Air units in the heel and forefoot, tuned for the Plus's signature ride. The same cushioning under all four fruits.</p></div>
-  <div class="spec"><span class="n">03</span><h3>Devil Fruit swirls</h3><p>The upper isn't just purple — the whole cage is re-tooled with the swirl pattern of a Devil Fruit's skin, the same swirls on every fruit in the manga.</p></div>
-  <div class="spec"><span class="n">04</span><h3>Jolly Roger tongue</h3><p>The tongue carries a Nike-branded Jolly Roger — Nike's Swoosh on the Straw Hats' pirate flag. The one detail only fans notice up close.</p></div>
+  <div class="spec rv"><span class="n">01</span><h3>Re-tooled upper</h3><p>The wavy TPU cage and mesh from the 1998 original, re-cut for the collection with a new tonal blocking — here in tan, pink and blue.</p></div>
+  <div class="spec rv"><span class="n">02</span><h3>Tuned Air</h3><p>Visible Air units in the heel and forefoot, tuned for the Plus's signature ride. The same cushioning under all four fruits.</p></div>
+  <div class="spec rv"><span class="n">03</span><h3>Devil Fruit swirls</h3><p>The upper isn't just purple — the whole cage is re-tooled with the swirl pattern of a Devil Fruit's skin, the same swirls on every fruit in the manga.</p></div>
+  <div class="spec rv"><span class="n">04</span><h3>Jolly Roger tongue</h3><p>The tongue carries a Nike-branded Jolly Roger — Nike's Swoosh on the Straw Hats' pirate flag. The one detail only fans notice up close.</p></div>
 </div></section>
 
 <footer><div class="wrap foot">
@@ -248,6 +262,38 @@ footer{border-top:1px solid var(--ink);padding:44px 0 56px}
 
 <script>
 (function(){
+  /* load-in: headline rises line by line */
+  requestAnimationFrame(function(){ document.getElementById('heroTitle').classList.add('loaded'); });
+  /* mouse tilt: the shoe follows your cursor, just a little */
+  var hero=document.querySelector('.hero'), shoe=document.querySelector('.hero-shoe');
+  var fine=window.matchMedia('(pointer:fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(fine){
+    hero.addEventListener('mousemove',function(e){
+      var r=hero.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      shoe.style.transform='rotateY('+(x*10)+'deg) rotateX('+(-y*8)+'deg)';
+    });
+    hero.addEventListener('mouseleave',function(){ shoe.style.transform=''; });
+  }
+  /* scroll parallax: title drifts up slower than the shoe */
+  var title=document.getElementById('heroTitle'), ticking=false;
+  function onScroll(){
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(function(){
+      var y=window.scrollY;
+      if(y<window.innerHeight){
+        title.style.transform='translateY('+(y*.28)+'px)';
+        shoe.style.marginTop=(-y*.08)+'px';
+      }
+      ticking=false;
+    });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  /* staggered reveals, different motion per section */
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  },{threshold:.15});
+  document.querySelectorAll('.rv').forEach(function(el,i){ el.style.transitionDelay=(Math.min(i%4,3)*80)+'ms'; io.observe(el); });
   var FRUITS={
     gomu:{name:'Hito Hito no Mi, Model: Nika',short:'Nika',price:180,accent:'#7B4BD6',label:'Hito Hito no Mi, Model: Nika · $180',img:'https://www.sneakerfiles.com/wp-content/uploads/2025/12/one-piece-nike-air-max-plus-gomu-gomu-IR0968-500-1-1024x725.jpg'},
     hito:{name:'Hito Hito no Mi (Chopper concept)',short:'Hito Hito',price:180,accent:'#D94F5C',label:'Hito Hito no Mi · $180',img:'https://static.nike.com/a/images/t_PDP_1280_v1/196a2931-d06f-41b2-a636-7afe5f95cbc9/NIKE+AIR+MAX+PLUS.png'},
@@ -278,8 +324,12 @@ footer{border-top:1px solid var(--ink);padding:44px 0 56px}
       document.getElementById('cornerFruit').textContent=f.name;
       document.getElementById('cornerPrice').textContent='$'+f.price;
       document.getElementById('priceLabel').textContent=f.label;
-      document.getElementById('priceVal').textContent='$'+f.price;
-      document.getElementById('heroImg').src=f.img;
+      var pv=document.getElementById('priceVal');
+      pv.textContent='$'+f.price; pv.classList.remove('price-pop'); void pv.offsetWidth; pv.classList.add('price-pop');
+      var hi=document.getElementById('heroImg');
+      hi.src=f.img;
+      var hs=document.querySelector('.hero-shoe');
+      hs.classList.remove('swap'); void hs.offsetWidth; hs.classList.add('swap');
     });
   });
   /* bag */
