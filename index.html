@@ -7,371 +7,623 @@
 <meta name="description" content="Demo: the Nike Air Max Plus Gomu Gomu — the Hito Hito no Mi, Model: Nika, Luffy's Devil Fruit. Part of the Nike x One Piece Devil Fruits collection.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#F5EFE4; --ink:#1E1710; --muted:#6E6257; --line:#DDD3C2;
-  --accent:#7B4BD6; --accent-ink:#fff; --pink:#F2A7B8; --tan:#B98A56; --brown:#7A4A21;
-  --glass:rgba(245,239,228,.72);
+  --paper:#F5EFE4; --surface:#FFFFFF; --surface2:#ECE5D6;
+  --ink:#1E1710; --muted:#6E6257; --line:#DDD3C2;
+  --accent:#7B4BD6; --ease:cubic-bezier(.23,1,.32,1);
 }
-*{margin:0;padding:0;box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-::selection{background:var(--accent);color:#fff}
-a{color:inherit}
+body{background:var(--paper);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
+a{color:inherit}
 button{font-family:inherit;cursor:pointer}
-.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
-.display{font-family:'Anton',sans-serif;font-weight:400;letter-spacing:.01em;text-transform:uppercase;line-height:.92}
-.eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-.eyebrow b{color:var(--accent)}
-/* ---------- top bar ---------- */
-header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,4vw,56px);mix-blend-mode:normal}
-.logo{font-family:'Anton',sans-serif;font-size:22px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
-.logo span{color:var(--accent)}
-.bag-btn{position:relative;border:1px solid var(--ink);background:transparent;color:var(--ink);padding:10px 18px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-radius:999px}
-.bag-btn:hover{background:var(--ink);color:var(--paper)}
-.bag-count{position:absolute;top:-8px;right:-6px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-/* ---------- hero: 60% empty space, one headline, floating shoe ---------- */
-.hero{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding-top:96px;overflow:hidden}
-.hero-corners{position:absolute;inset:96px clamp(20px,4vw,56px) auto;display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);z-index:2}
-.hero-corners span b{color:var(--ink)}
-.hero-shoe{position:relative;z-index:1;width:min(920px,88vw);margin:0 auto -2vw;animation:float 7s ease-in-out infinite}
-.hero-shoe img{width:100%;height:auto;border-radius:14px;box-shadow:0 42px 60px rgba(30,23,16,.30)}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-22px) rotate(2deg)}}
-.hero-shoe{transform-style:preserve-3d;will-change:transform}
-.hero-shoe.swap img{animation:shoeSwap .65s cubic-bezier(.22,1,.36,1)}
-@keyframes shoeSwap{0%{transform:scale(1.06,.92) rotate(-2deg);opacity:0}35%{transform:scale(.96,1.05) rotate(1deg);opacity:1}65%{transform:scale(1.02,.98)}100%{transform:scale(1);opacity:1}}
-.hero-title .line{display:block;overflow:hidden}
-.hero-title .line>span{display:inline-block;transform:translateY(110%);transition:transform .8s cubic-bezier(.22,1,.36,1)}
-.hero-title.loaded .line>span{transform:none}
-.hero-title .line:nth-child(2)>span{transition-delay:.12s}
-.price-pop{animation:pricePop .4s ease}
-@keyframes pricePop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
-.rv.in{opacity:1;transform:none}
-.rv-left{transform:translateX(-36px)}
-.rv-right{transform:translateX(36px)}
-.rv-left.in,.rv-right.in{transform:none}
-@media (prefers-reduced-motion:reduce){.hero-shoe{animation:none}.hero-shoe.swap img{animation:none}.rv{opacity:1;transform:none;transition:none}}
-.hero-title{position:relative;z-index:0;font-size:clamp(64px,13.5vw,218px);text-align:center;white-space:nowrap;letter-spacing:.005em}
-.hero-title .row2{display:block;color:transparent;-webkit-text-stroke:2px var(--ink)}
-.hero-title .row2 em{font-style:normal;color:var(--accent);-webkit-text-stroke:0}
-.hero-sub{max-width:520px;margin:26px auto 0;text-align:center;font-size:17px;line-height:1.55;color:var(--muted)}
-.hero-sub strong{color:var(--ink)}
-/* ---------- glass buy bar: the one UI element ---------- */
-.buybar{position:sticky;bottom:18px;z-index:40;margin:34px auto 0;width:min(860px,calc(100% - 32px));background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(30,23,16,.14);border-radius:18px;padding:14px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;box-shadow:0 18px 44px rgba(30,23,16,.16)}
-.buybar .price{font-family:'Anton',sans-serif;font-size:30px;line-height:1}
-.buybar .price small{display:block;font-family:'Archivo',sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.sizes{display:flex;gap:6px;flex-wrap:wrap;flex:1}
-.size{min-width:44px;height:44px;padding:0 10px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:13px;font-weight:700}
-.size:hover{border-color:var(--ink)}
-.size.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.addbag{margin-left:auto;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:0 26px;height:48px;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.addbag:hover{filter:brightness(.94)}
-.buy-note{width:100%;font-size:12px;color:var(--muted);display:none}
-.buy-note.show{display:block}
-/* ---------- fruit switcher ---------- */
-.fruits{padding:clamp(72px,10vw,140px) 0 clamp(40px,5vw,72px)}
-.fruits-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
-.fruits-head h2{font-size:clamp(38px,5vw,72px)}
-.fruit-list{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
-.fruit{border:0;border-right:1px solid var(--line);background:transparent;text-align:left;padding:26px 22px 30px;position:relative;transition:background .3s}
-.fruit:last-child{border-right:0}
-.fruit:hover{background:rgba(30,23,16,.04)}
-.fruit.on{background:var(--ink);color:var(--paper)}
-.fruit .dot{width:14px;height:14px;border-radius:50%;background:var(--c);margin-bottom:18px;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
-.fruit h3{font-family:'Anton',sans-serif;font-size:clamp(19px,1.8vw,26px);text-transform:uppercase;line-height:1.05;margin-bottom:10px}
-.fruit p{font-size:14px;line-height:1.5;color:var(--muted)}
-.fruit.on p{color:#CFC6B8}
-.fruit .meta{margin-top:16px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.fruit .meta span{color:var(--c)}
-.fruit .tag{position:absolute;top:16px;right:16px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:4px 9px;opacity:.75}
-/* ---------- the fruit story: split, no cards ---------- */
-.story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px);padding:clamp(56px,8vw,110px) 0;align-items:center}
-.story figure{position:relative}
-.story figure img{width:100%;border-radius:6px}
-.story figure figcaption{margin-top:12px;font-size:12px;color:var(--muted);letter-spacing:.06em}
-.story h2{font-size:clamp(36px,4.4vw,64px);margin:18px 0 22px}
-.story p{font-size:17px;line-height:1.65;color:#3A322A;margin-bottom:16px}
-.story p strong{color:var(--ink)}
-.story .fact{border-top:1px solid var(--line);padding-top:18px;margin-top:26px;display:flex;gap:32px;flex-wrap:wrap}
-.story .fact div b{display:block;font-family:'Anton',sans-serif;font-size:26px}
-.story .fact div span{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-/* ---------- details: numbered list, not cards ---------- */
-.details{padding:clamp(40px,6vw,90px) 0 clamp(72px,9vw,130px)}
-.details h2{font-size:clamp(38px,5vw,72px);margin:18px 0 8px}
-.details .lede{font-size:17px;color:var(--muted);max-width:560px;line-height:1.6;margin-bottom:44px}
-.spec{border-top:1px solid var(--ink);display:grid;grid-template-columns:64px 1fr 1fr;gap:20px;padding:26px 0;align-items:baseline}
-.spec:last-child{border-bottom:1px solid var(--ink)}
-.spec .n{font-family:'Anton',sans-serif;font-size:22px;color:var(--accent)}
-.spec h3{font-size:20px;font-weight:700}
-.spec p{font-size:15px;line-height:1.6;color:var(--muted)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding-left:32px;padding-right:32px}
+.display{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.01em}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.section{padding:96px 0}
+.section h2{font-size:clamp(44px,6vw,84px);margin:14px 0 16px}
+.lede{font-size:19px;color:var(--muted);max-width:560px}
+.rule{height:1px;background:var(--line);border:0}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:60;background:var(--paper);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;justify-content:space-between;height:68px}
+.wordmark{font-family:'Anton',sans-serif;font-size:24px;letter-spacing:.04em;text-decoration:none;text-transform:uppercase}
+.wordmark span{color:var(--accent)}
+nav.main-nav{display:flex;gap:28px}
+nav.main-nav a{text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.04em}
+nav.main-nav a:hover{color:var(--accent)}
+.header-actions{display:flex;align-items:center;gap:12px}
+.bag-btn{background:var(--ink);color:#fff;border:1px solid var(--ink);padding:10px 18px;font-weight:700;font-size:14px;transition:background .3s var(--ease)}
+.bag-btn:hover{background:var(--accent);border-color:var(--accent)}
+.bag-count{display:inline-block;min-width:20px;text-align:center;background:var(--accent);color:#fff;border-radius:999px;padding:1px 6px;margin-left:6px;font-size:12px}
+.menu-btn{display:none;background:none;border:1px solid var(--line);padding:10px 14px;font-weight:700;font-size:14px}
+.mobile-nav{display:none}
+
+/* ---------- hero: full-bleed photo, headline on it ---------- */
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;transform:scale(1.08);transition:transform 1.4s var(--ease)}
+.hero.loaded .hero-img{transform:scale(1)}
+.hero-img.swap{animation:heroSwap .65s cubic-bezier(.22,1,.36,1)}
+@keyframes heroSwap{0%{transform:scale(1.07);opacity:0}35%{transform:scale(1.01);opacity:1}100%{transform:scale(1);opacity:1}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,28,.28) 0%,rgba(20,12,28,.05) 45%,rgba(20,12,28,.82) 100%)}
+.hero-in{position:relative;z-index:2;width:100%;padding:0 32px 56px;max-width:1280px;margin:0 auto;color:#fff}
+.hero-corners{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#D8D0C4;margin-bottom:22px}
+.hero-corners b{color:#fff}
+.hero h1{font-size:clamp(64px,12vw,168px);color:#fff}
+.hero h1 .accent{color:var(--accent)}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line>span{display:inline-block;transform:translateY(110%);transition:transform .7s var(--ease)}
+.hero.loaded h1 .line>span{transform:translateY(0)}
+.hero h1 .line:nth-child(2)>span{transition-delay:.12s}
+.hero-sub{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between;margin-top:28px}
+.hero-sub p{font-size:19px;max-width:520px;font-weight:500;color:#EDE8DD}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;background:var(--accent);color:#fff;border:1px solid var(--accent);padding:15px 26px;font-weight:700;font-size:15px;transition:background .3s var(--ease),transform .3s var(--ease)}
+.btn:hover{filter:brightness(.92)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.btn.ghost:hover{background:#fff;color:var(--ink)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.dark:hover{background:var(--accent);border-color:var(--accent)}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--accent);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;transition:background .4s}
+.marquee-track{display:inline-block;animation:marquee 22s linear infinite;font-family:'Anton',sans-serif;font-size:20px;letter-spacing:.06em;text-transform:uppercase}
+.marquee-track span{padding:0 18px}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- drops: asymmetric grid, photos, per-card sizes ---------- */
+.drops-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:48px}
+.drops-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.product{grid-column:span 4;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.product:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(30,23,16,.12)}
+.product:nth-child(1){grid-column:span 7}
+.product:nth-child(1) .photo{aspect-ratio:16/10}
+.product:nth-child(2){grid-column:span 5}
+.product:nth-child(3){grid-column:span 5}
+.product:nth-child(4){grid-column:span 7}
+.product:nth-child(4) .photo{aspect-ratio:16/10}
+.product.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.photo{overflow:hidden;aspect-ratio:4/3;background:var(--surface2)}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.product:hover .photo img{transform:scale(1.03)}
+.product-body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.product-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.product-name{font-weight:800;font-size:19px;line-height:1.2}
+.product-price{font-weight:800;font-size:19px;white-space:nowrap}
+.product-note{color:var(--muted);font-size:14px}
+.tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:4px 9px;opacity:.8}
+.size-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.size-label{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);width:100%}
+.size-btn{min-width:44px;min-height:44px;padding:8px 12px;background:var(--paper);border:1px solid var(--line);font-weight:700;font-size:14px;transition:background .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease)}
+.size-btn:hover{border-color:var(--ink)}
+.size-btn.selected{background:var(--ink);color:#fff;border-color:var(--ink)}
+.add-btn{margin-top:auto;background:var(--ink);color:#fff;border:1px solid var(--ink);padding:14px 18px;font-weight:700;font-size:15px;transition:background .3s var(--ease),transform .3s var(--ease)}
+.add-btn:hover{background:var(--accent);border-color:var(--accent)}
+.add-btn:active{transform:scale(.98)}
+.size-error{color:var(--accent);font-size:13px;font-weight:700;display:none}
+.size-error.show{display:block}
+.demo-note{margin-top:20px;color:var(--muted);font-size:13px}
+
+/* ---------- story ---------- */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.story-photo{overflow:hidden}
+.story-photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5;transition:transform .5s var(--ease)}
+.story-photo:hover img{transform:scale(1.02)}
+.story-text h2{font-size:clamp(40px,5vw,68px)}
+.story-text p{margin-top:18px;font-size:18px;color:#3d362c}
+.story-text p:first-of-type{margin-top:24px}
+.story-facts{border-top:1px solid var(--line);padding-top:18px;margin-top:26px;display:flex;gap:32px;flex-wrap:wrap}
+.story-facts div b{display:block;font-family:'Anton',sans-serif;font-size:26px}
+.story-facts div span{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.story-sign{margin-top:28px;font-family:'Anton',sans-serif;font-size:22px;text-transform:uppercase;letter-spacing:.03em}
+.story-sign span{color:var(--accent)}
+
+/* ---------- lookbook ---------- */
+.lookbook{background:var(--ink);color:#fff}
+.lookbook h2{color:#fff}
+.lookbook .lede{color:#b9b4aa}
+.look-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.look-strip figure{overflow:hidden}
+.look-strip img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .5s var(--ease)}
+.look-strip figure:hover img{transform:scale(1.03)}
+.look-cap{margin-top:48px;font-size:15px;color:#b9b4aa;max-width:620px}
+
+/* ---------- details: numbered list ---------- */
+.steps{margin-top:56px;border-top:1px solid var(--ink)}
+.step{display:grid;grid-template-columns:120px 1fr 1.2fr;gap:32px;padding:36px 0;border-bottom:1px solid var(--ink);align-items:start}
+.step-num{font-family:'Anton',sans-serif;font-size:64px;line-height:1;color:var(--accent)}
+.step h3{font-size:28px;font-weight:800;line-height:1.15}
+.step p{color:var(--muted);font-size:17px}
+
+/* ---------- newsletter ---------- */
+.news{background:var(--surface2);padding:72px 0}
+.news-in{display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between}
+.news h2{font-size:clamp(32px,4vw,52px);margin:0}
+.news-form{display:flex;gap:12px;flex-wrap:wrap}
+.news-form input{flex:1;min-width:260px;padding:15px 16px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:16px}
+.news-form input:focus{outline:3px solid var(--accent);outline-offset:1px}
+.news-msg{font-size:14px;font-weight:700;margin-top:10px;display:none}
+.news-msg.error{color:var(--accent);display:block}
+.news-msg.success{color:#1e7a34;display:block}
+
 /* ---------- footer ---------- */
-footer{border-top:1px solid var(--ink);padding:44px 0 56px}
-.foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
-.foot h3{font-family:'Anton',sans-serif;font-size:28px;text-transform:uppercase;margin-bottom:12px}
-.foot p{font-size:14px;line-height:1.65;color:var(--muted);max-width:520px}
-.foot a{font-weight:700}
-.foot .links{display:flex;gap:22px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.foot .links a{text-decoration:none}
-.foot .links a:hover{color:var(--accent)}
-/* ---------- bag drawer + toast ---------- */
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);background:var(--paper);z-index:80;transform:translateX(102%);transition:transform .45s cubic-bezier(.22,1,.36,1);padding:26px;display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(30,23,16,.2)}
-.drawer.open{transform:none}
-.drawer h2{font-family:'Anton',sans-serif;font-size:32px;text-transform:uppercase}
-.drawer .close{position:absolute;top:20px;right:20px;border:1px solid var(--ink);background:none;width:38px;height:38px;border-radius:50%;font-size:18px}
-.bag-items{flex:1;overflow:auto;margin-top:24px}
-.bag-item{display:flex;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
-.bag-item img{width:84px;height:84px;object-fit:cover;border-radius:8px;background:#fff}
-.bag-item h4{font-size:15px;margin-bottom:4px}
-.bag-item p{font-size:13px;color:var(--muted);line-height:1.5}
+footer{background:var(--ink);color:#fff;padding:56px 0 32px}
+.foot-grid{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-start}
+.foot-grid .wordmark{color:#fff;font-size:32px}
+.foot-links{display:flex;gap:24px;flex-wrap:wrap}
+.foot-links a{color:#cfccc4;text-decoration:none;font-weight:600;font-size:14px}
+.foot-links a:hover{color:#fff}
+.foot-small{margin-top:40px;padding-top:24px;border-top:1px solid #33302c;color:#8f8b83;font-size:13px;line-height:1.7}
+.foot-small a{color:#cfccc4}
+
+/* ---------- bag drawer / toast ---------- */
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(400px,92vw);background:var(--surface);border-left:1px solid var(--line);z-index:90;transform:translateX(102%);transition:transform .4s var(--ease);display:flex;flex-direction:column;padding:28px}
+.drawer.open{transform:translateX(0)}
+.drawer h3{font-family:'Anton',sans-serif;font-size:28px;text-transform:uppercase}
+.drawer-close{background:none;border:1px solid var(--line);padding:8px 14px;font-weight:700}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.bag-items{flex:1;overflow:auto}
+.bag-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.bag-item img{width:72px;height:72px;object-fit:cover;border-radius:6px}
 .bag-item .rm{margin-left:auto;border:0;background:none;font-size:12px;font-weight:700;text-decoration:underline;color:var(--muted)}
-.bag-empty{color:var(--muted);font-size:15px;line-height:1.6;margin-top:24px}
-.bag-foot{border-top:1px solid var(--ink);padding-top:18px}
-.bag-foot .row{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-bottom:14px}
-.checkout{width:100%;background:var(--ink);color:var(--paper);border:0;border-radius:12px;height:52px;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:13px 22px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.35s;z-index:90;white-space:nowrap}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.scrim{position:fixed;inset:0;background:rgba(30,23,16,.4);z-index:70;opacity:0;pointer-events:none;transition:.3s}
-.scrim.show{opacity:1;pointer-events:auto}
-@media (max-width:860px){
-  .hero-corners{inset:84px 20px auto}
-  .fruit-list{grid-template-columns:1fr 1fr}
-  .fruit:nth-child(2){border-right:0}
-  .fruit:nth-child(-n+2){border-bottom:1px solid var(--line)}
-  .story{grid-template-columns:1fr}
-  .spec{grid-template-columns:40px 1fr}
-  .spec p{grid-column:2}
-  .addbag{width:100%;margin-left:0}
+.bag-empty{color:var(--muted)}
+.bag-total{display:flex;justify-content:space-between;font-weight:800;font-size:18px;padding:18px 0}
+.overlay{position:fixed;inset:0;background:rgba(17,17,17,.45);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
+.overlay.show{opacity:1;pointer-events:auto}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);background:var(--ink);color:#fff;padding:15px 22px;font-weight:700;font-size:15px;z-index:100;transition:transform .4s var(--ease);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+
+/* ---------- reveal motion: varied, not one fade everywhere ---------- */
+.reveal{opacity:0}
+.reveal.in{opacity:1}
+.reveal-up{transform:translateY(28px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.reveal-up.in{transform:translateY(0)}
+.reveal-clip{clip-path:inset(0 0 100% 0);transition:opacity .5s var(--ease),clip-path .5s var(--ease)}
+.reveal-clip.in{clip-path:inset(0 0 0% 0)}
+.reveal-scale{transform:scale(.97);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.reveal-scale.in{transform:scale(1)}
+.drops-grid .product:nth-child(2){transition-delay:.08s}
+.drops-grid .product:nth-child(3){transition-delay:.16s}
+.drops-grid .product:nth-child(4){transition-delay:.24s}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .story-grid{gap:40px}
+  .step{grid-template-columns:80px 1fr;grid-template-rows:auto auto}
+  .step p{grid-column:2}
+  .step-num{font-size:52px}
+}
+@media (max-width:768px){
+  .wrap{padding-left:20px;padding-right:20px}
+  .section{padding:64px 0}
+  nav.main-nav{display:none}
+  .menu-btn{display:block}
+  .mobile-nav{display:none;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 20px 20px}
+  .mobile-nav.open{display:flex}
+  .mobile-nav a{padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:700;font-size:18px}
+  .hero-in{padding:0 20px 40px}
+  .drops-grid{grid-template-columns:1fr}
+  .product,.product:nth-child(1),.product:nth-child(2),.product:nth-child(3),.product:nth-child(4){grid-column:span 1}
+  .story-grid{grid-template-columns:1fr}
+  .look-strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:12px}
+  .look-strip figure{flex:0 0 78vw;scroll-snap-align:start}
+  .step{grid-template-columns:1fr;gap:8px;padding:28px 0}
+  .step p{grid-column:1}
+  .news-form{width:100%}
+  .news-form input{flex:1}
+}
+@media (max-width:390px){
+  .hero h1{font-size:58px}
+  .btn{width:100%;text-align:center}
+  .hero-cta{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none;clip-path:none}
+  .hero h1 .line>span{transform:none}
+  .hero-img{transform:none}
 }
 </style>
 </head>
 <body>
+<a href="#drops" style="position:absolute;left:-9999px;top:0;background:#111;color:#fff;padding:12px" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Skip to drops</a>
+
 <header>
-  <a class="logo" href="#">Nike <span>×</span> One Piece</a>
-  <button class="bag-btn" id="bagBtn" type="button">Bag <span class="bag-count" id="bagCount">0</span></button>
+  <div class="wrap header-in">
+    <a class="wordmark" href="#top">Nike <span>×</span> One Piece</a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="#drops">Drops</a>
+      <a href="#story">The Fruit</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#details">Details</a>
+    </nav>
+    <div class="header-actions">
+      <button class="bag-btn" id="bagBtn" type="button" aria-label="Open bag">Bag<span class="bag-count" id="bagCount">0</span></button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav">Menu</button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="#drops">Drops</a>
+    <a href="#story">The Fruit</a>
+    <a href="#lookbook">Lookbook</a>
+    <a href="#details">Details</a>
+  </nav>
 </header>
 
-<!-- 01 HERO -->
-<section class="hero">
-  <div class="hero-corners">
-    <span>Air Max Plus · <b id="cornerFruit">Hito Hito no Mi, Model: Nika</b></span>
-    <span>Devil Fruits · <b>04</b></span>
-    <span><b id="cornerPrice">$180</b> · SNKRS Sep 25</span>
-  </div>
-  <div class="hero-shoe">
-    <img id="heroImg" src="https://www.sneakerfiles.com/wp-content/uploads/2025/12/one-piece-nike-air-max-plus-gomu-gomu-IR0968-500-1-1024x725.jpg" alt="Nike Air Max Plus Gomu Gomu — Space Purple and Atomic Green, the Hito Hito no Mi, Model: Nika colourway">
-  </div>
-  <h1 class="hero-title display" id="heroTitle"><span class="line"><span>Hito Hito</span></span><span class="line row2"><span>Model: <em>Nika</em></span></span></h1>
-  <p class="hero-sub">Luffy's fruit was never just rubber. The Gum-Gum Fruit is the <strong>Hito Hito no Mi, Model: Nika</strong> — the Sun God, the warrior of liberation. Space purple and atomic green, with the Devil Fruit's swirls pressed into the upper.</p>
-  <div class="buybar" id="buybar">
-    <div class="price"><small id="priceLabel">Hito Hito no Mi, Model: Nika · $180</small><span id="priceVal">$180</span></div>
-    <div class="sizes" id="sizes" role="group" aria-label="Choose a size"></div>
-    <button class="addbag" id="addBag" type="button">Add to bag</button>
-    <p class="buy-note" id="buyNote">Pick a size first — the fruit only fits one pair of feet.</p>
-  </div>
-</section>
-
-<!-- 02 THE FRUITS -->
-<section class="fruits"><div class="wrap">
-  <div class="fruits-head rv">
-    <div>
-      <p class="eyebrow"><b>Devil Fruits</b> · Four powers, one silhouette</p>
-      <h2 class="display">Pick your fruit</h2>
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" id="hero" aria-label="Nike Air Max Plus Hito Hito no Mi, Model: Nika hero">
+    <img class="hero-img" id="heroImg" src="https://www.sneakerfiles.com/wp-content/uploads/2025/12/one-piece-nike-air-max-plus-gomu-gomu-IR0968-500-1-1024x725.jpg" alt="Nike Air Max Plus Gomu Gomu — Space Purple and Atomic Green, the Hito Hito no Mi, Model: Nika colourway" fetchpriority="high">
+    <div class="hero-in">
+      <div class="hero-corners">
+        <span>Air Max Plus · <b id="cornerFruit">Hito Hito no Mi, Model: Nika</b></span>
+        <span>Devil Fruits · <b>04</b></span>
+        <span><b id="cornerPrice">$180</b> · SNKRS Sep 25</span>
+      </div>
+      <h1><span class="line"><span>Hito Hito</span></span><span class="line"><span>Model: <span class="accent">Nika</span></span></span></h1>
+      <div class="hero-sub">
+        <p><strong>Luffy's fruit was never just rubber.</strong><br>The Gum-Gum Fruit is the Hito Hito no Mi, Model: Nika — the Sun God, the warrior of liberation. Space purple and atomic green, with the Devil Fruit's swirls pressed into the upper.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#drops">Pick your fruit</a>
+          <a class="btn ghost" href="#story">The story</a>
+        </div>
+      </div>
     </div>
-    <p style="max-width:340px;font-size:15px;line-height:1.6;color:var(--muted)">Three of these really dropped in September 2026. The fourth — Chopper's Hito Hito — is a fan concept, imagined the way Nike re-tooled the other three.</p>
-  </div>
-  <div class="fruit-list rv" id="fruitList">
-    <button class="fruit on" type="button" data-fruit="gomu" style="--c:#7B4BD6">
-      <span class="tag">Real</span><span class="dot"></span>
-      <h3>Hito Hito no Mi, Model: Nika</h3><p>Luffy's fruit. Space purple and atomic green — the Sun God, stretched to the limit.</p>
-      <div class="meta"><span>$180</span> · SNKRS · Sep 25</div>
-    </button>
-    <button class="fruit" type="button" data-fruit="hito" style="--c:#D94F5C">
-      <span class="tag">Concept</span><span class="dot"></span>
-      <h3>Hito Hito no Mi</h3><p>Chopper's version of the fruit. Warm tan fur, a pink hat, a blue nose — the doctor of the crew.</p>
-      <div class="meta"><span>$180</span> · Concept</div>
-    </button>
-    <button class="fruit" type="button" data-fruit="mera" style="--c:#F06A1D">
-      <span class="tag">Real</span><span class="dot"></span>
-      <h3>Mera Mera no Mi</h3><p>Ace's flame fruit. Brilliant orange and kumquat — fire you can wear.</p>
-      <div class="meta"><span>$180</span> · Asia + MX · Sep 12</div>
-    </button>
-    <button class="fruit" type="button" data-fruit="ope" style="--c:#B3123F">
-      <span class="tag">Real</span><span class="dot"></span>
-      <h3>Ope Ope no Mi</h3><p>Law's fruit. Very berry and sport red — the surgeon's room, on foot.</p>
-      <div class="meta"><span>$210</span> · 4 US stores · Sep 19</div>
-    </button>
-  </div>
-</div></section>
+  </section>
 
-<!-- 03 THE FRUIT STORY -->
-<section class="story wrap">
-  <figure class="rv rv-left">
-    <img src="https://www.sneakerfiles.com/wp-content/uploads/2025/12/one-piece-nike-air-max-plus-gomu-gomu-IR0968-500-1024x725.jpg" alt="Pair of Nike Air Max Plus Gomu Gomu sneakers, Space Purple and Atomic Green">
-    <figcaption>Air Max Plus “Gomu Gomu” — Space Purple / Atomic Green. Photo: Sneaker Files.</figcaption>
-  </figure>
-  <div class="rv rv-right">
-    <p class="eyebrow"><b>The fruit</b> · Monkey D. Luffy</p>
-    <h2 class="display">The fruit<br>that was<br>never rubber</h2>
-    <p>Luffy ate the Gum-Gum Fruit as a kid and his body turned to rubber. Eight hundred episodes later, the truth came out: it was never a rubber fruit at all. It's the <strong>Hito Hito no Mi, Model: Nika</strong> — a Mythical Zoan, the fruit of the Sun God Nika, the warrior of liberation. When Luffy awakens it, his hair turns white, his laugh turns into the drums of liberation, and the fight turns into a cartoon.</p>
-    <p>That's what the shoe is showing you. The swirls pressed into the upper are the skin of a Devil Fruit. The purple and green are the fruit itself. The Tuned Air underneath does what Nika does — it bounces back, every time.</p>
-    <div class="fact">
-      <div><b>1998</b><span>Air Max Plus debut</span></div>
-      <div><b>IR0968-500</b><span>Gomu Gomu style code</span></div>
-      <div><b>Sep 25</b><span>SNKRS global drop</span></div>
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track"><span>Devil Fruits</span><span>•</span><span>Air Max Plus</span><span>•</span><span>One Piece</span><span>•</span><span>Gear 5</span><span>•</span><span>Sun God Nika</span><span>•</span><span>Devil Fruits</span><span>•</span><span>Air Max Plus</span><span>•</span><span>One Piece</span><span>•</span><span>Gear 5</span><span>•</span><span>Sun God Nika</span><span>•</span></div>
+  </div>
+
+  <!-- DROPS -->
+  <section class="section" id="drops">
+    <div class="wrap">
+      <div class="drops-head">
+        <div>
+          <p class="eyebrow">September 2026 — 4 fruits</p>
+          <h2 class="reveal reveal-clip">Pick your fruit</h2>
+          <p class="lede">Four powers, one silhouette. Three of these really dropped in September 2026. The fourth — Chopper's Hito Hito — is a fan concept, imagined the way Nike re-tooled the other three. Tap a pair and the whole page follows it.</p>
+        </div>
+      </div>
+
+      <div class="drops-grid">
+        <article class="product on reveal reveal-up" data-fruit="gomu" data-name="Air Max Plus — Hito Hito no Mi, Model: Nika" data-price="180">
+          <div class="photo"><img src="https://www.sneakerfiles.com/wp-content/uploads/2025/12/one-piece-nike-air-max-plus-gomu-gomu-IR0968-500-1-1024x725.jpg" alt="Nike Air Max Plus Gomu Gomu, Space Purple and Atomic Green" loading="lazy"></div>
+          <div class="product-body">
+            <div class="product-top"><h3 class="product-name">Hito Hito no Mi, Model: Nika</h3><span class="product-price">$180</span></div>
+            <p class="product-note">Luffy's fruit. Space purple and atomic green — the Sun God, stretched to the limit. <span class="tag">Real</span></p>
+            <div class="size-row" role="group" aria-label="Choose a size for Nika"><span class="size-label">Size — US</span>
+              <button type="button" class="size-btn">7</button><button type="button" class="size-btn">8</button><button type="button" class="size-btn">9</button><button type="button" class="size-btn">10</button><button type="button" class="size-btn">11</button><button type="button" class="size-btn">12</button><button type="button" class="size-btn">13</button>
+            </div>
+            <p class="size-error">Pick a size first.</p>
+            <button type="button" class="add-btn">Add to bag — $180</button>
+          </div>
+        </article>
+
+        <article class="product reveal reveal-up" data-fruit="mera" data-name="Air Max Plus — Mera Mera no Mi" data-price="180">
+          <div class="photo"><img src="https://www.sneakerfiles.com/wp-content/uploads/2025/12/one-piece-nike-air-max-plus-mera-mera-IW1283-800-1024x725.jpg" alt="Nike Air Max Plus Mera Mera, brilliant orange and kumquat" loading="lazy"></div>
+          <div class="product-body">
+            <div class="product-top"><h3 class="product-name">Mera Mera no Mi</h3><span class="product-price">$180</span></div>
+            <p class="product-note">Ace's flame fruit. Brilliant orange and kumquat — fire you can wear. <span class="tag">Real</span></p>
+            <div class="size-row" role="group" aria-label="Choose a size for Mera Mera"><span class="size-label">Size — US</span>
+              <button type="button" class="size-btn">7</button><button type="button" class="size-btn">8</button><button type="button" class="size-btn">9</button><button type="button" class="size-btn">10</button><button type="button" class="size-btn">11</button><button type="button" class="size-btn">12</button><button type="button" class="size-btn">13</button>
+            </div>
+            <p class="size-error">Pick a size first.</p>
+            <button type="button" class="add-btn">Add to bag — $180</button>
+          </div>
+        </article>
+
+        <article class="product reveal reveal-up" data-fruit="ope" data-name="Air Max Plus — Ope Ope no Mi" data-price="210">
+          <div class="photo"><img src="https://www.sneakerfiles.com/wp-content/uploads/2025/12/one-piece-nike-air-max-plus-ope-ope-IW1282-600-1024x725.jpg" alt="Nike Air Max Plus Ope Ope, very berry and sport red" loading="lazy"></div>
+          <div class="product-body">
+            <div class="product-top"><h3 class="product-name">Ope Ope no Mi</h3><span class="product-price">$210</span></div>
+            <p class="product-note">Law's fruit. Very berry and sport red — the surgeon's room, on foot. <span class="tag">Real</span></p>
+            <div class="size-row" role="group" aria-label="Choose a size for Ope Ope"><span class="size-label">Size — US</span>
+              <button type="button" class="size-btn">7</button><button type="button" class="size-btn">8</button><button type="button" class="size-btn">9</button><button type="button" class="size-btn">10</button><button type="button" class="size-btn">11</button><button type="button" class="size-btn">12</button><button type="button" class="size-btn">13</button>
+            </div>
+            <p class="size-error">Pick a size first.</p>
+            <button type="button" class="add-btn">Add to bag — $210</button>
+          </div>
+        </article>
+
+        <article class="product reveal reveal-up" data-fruit="hito" data-name="Air Max Plus — Hito Hito no Mi (Chopper concept)" data-price="180">
+          <div class="photo"><img src="https://static.nike.com/a/images/t_PDP_1280_v1/196a2931-d06f-41b2-a636-7afe5f95cbc9/NIKE+AIR+MAX+PLUS.png" alt="Tan Nike Air Max Plus, the imagined Chopper Hito Hito colourway" loading="lazy"></div>
+          <div class="product-body">
+            <div class="product-top"><h3 class="product-name">Hito Hito no Mi</h3><span class="product-price">$180</span></div>
+            <p class="product-note">Chopper's version of the fruit. Warm tan fur, a pink hat, a blue nose — the doctor of the crew. <span class="tag">Concept</span></p>
+            <div class="size-row" role="group" aria-label="Choose a size for Hito Hito"><span class="size-label">Size — US</span>
+              <button type="button" class="size-btn">7</button><button type="button" class="size-btn">8</button><button type="button" class="size-btn">9</button><button type="button" class="size-btn">10</button><button type="button" class="size-btn">11</button><button type="button" class="size-btn">12</button><button type="button" class="size-btn">13</button>
+            </div>
+            <p class="size-error">Pick a size first.</p>
+            <button type="button" class="add-btn">Add to bag — $180</button>
+          </div>
+        </article>
+      </div>
+      <p class="demo-note">Demo prices. The Gomu Gomu, Mera Mera and Ope Ope pairs are real releases from the Nike x One Piece collection (September 2026); Chopper's colourway is an imagined concept.</p>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- 04 DETAILS -->
-<section class="details"><div class="wrap">
-  <p class="eyebrow"><b>Details</b> · What makes it a Plus</p>
-  <h2 class="display">Built like the real ones</h2>
-  <p class="lede">Nike re-tooled the Air Max Plus upper for the One Piece collection — new patterns, new colours, same Tuned Air underneath. Every detail below is on the real shoe.</p>
-  <div class="spec rv"><span class="n">01</span><h3>Re-tooled upper</h3><p>The wavy TPU cage and mesh from the 1998 original, re-cut for the collection with a new tonal blocking — here in tan, pink and blue.</p></div>
-  <div class="spec rv"><span class="n">02</span><h3>Tuned Air</h3><p>Visible Air units in the heel and forefoot, tuned for the Plus's signature ride. The same cushioning under all four fruits.</p></div>
-  <div class="spec rv"><span class="n">03</span><h3>Devil Fruit swirls</h3><p>The upper isn't just purple — the whole cage is re-tooled with the swirl pattern of a Devil Fruit's skin, the same swirls on every fruit in the manga.</p></div>
-  <div class="spec rv"><span class="n">04</span><h3>Jolly Roger tongue</h3><p>The tongue carries a Nike-branded Jolly Roger — Nike's Swoosh on the Straw Hats' pirate flag. The one detail only fans notice up close.</p></div>
-</div></section>
+  <hr class="rule">
 
-<footer><div class="wrap foot">
-  <div>
-    <h3>Nike × One Piece</h3>
-    <p><strong>Demo site.</strong> Not affiliated with Nike, Toei Animation or Shueisha. The Gomu Gomu, Mera Mera and Ope Ope Air Max Plus are real releases from the Nike x One Piece collection (September 2026). Only the fourth option — Chopper's Hito Hito colourway — is an imagined concept. Real collection details: <a href="https://about.nike.com/en/newsroom/releases/nike-one-piece-collection-transforms-imagination-into-motion-for-adventurers-everywhere" target="_blank" rel="noopener">Nike News</a> · <a href="https://www.sneakerfiles.com/one-piece-nike-air-max-plus-devil-fruits-2026/" target="_blank" rel="noopener">Sneaker Files</a>. Built as a demo to show what a premium product page can look like.</p>
-  </div>
-  <div class="links">
-    <a href="#buybar">Buy</a>
-    <a href="https://www.nike.com/w?q=air%20max%20plus" target="_blank" rel="noopener">Nike</a>
-    <a href="https://www.nike.com/launch" target="_blank" rel="noopener">SNKRS</a>
-  </div>
-</div></footer>
+  <!-- STORY -->
+  <section class="section" id="story">
+    <div class="wrap story-grid">
+      <div class="story-photo reveal reveal-scale"><img src="https://www.sneakerfiles.com/wp-content/uploads/2025/12/one-piece-nike-air-max-plus-gomu-gomu-IR0968-500-1024x725.jpg" alt="Pair of Nike Air Max Plus Gomu Gomu sneakers, Space Purple and Atomic Green" loading="lazy"></div>
+      <div class="story-text">
+        <p class="eyebrow">The fruit · Monkey D. Luffy</p>
+        <h2 class="reveal reveal-up">The fruit that was never rubber.</h2>
+        <p>Luffy ate the Gum-Gum Fruit as a kid and his body turned to rubber. Eight hundred episodes later, the truth came out: it was never a rubber fruit at all. It's the <strong>Hito Hito no Mi, Model: Nika</strong> — a Mythical Zoan, the fruit of the Sun God Nika, the warrior of liberation. When Luffy awakens it, his hair turns white, his laugh turns into the drums of liberation, and the fight turns into a cartoon.</p>
+        <p>That's what the shoe is showing you. The swirls pressed into the upper are the skin of a Devil Fruit. The purple and green are the fruit itself. The Tuned Air underneath does what Nika does — it bounces back, every time.</p>
+        <div class="story-facts">
+          <div><b>1998</b><span>Air Max Plus debut</span></div>
+          <div><b>IR0968-500</b><span>Gomu Gomu style code</span></div>
+          <div><b>Sep 25</b><span>SNKRS global drop</span></div>
+        </div>
+        <p class="story-sign">Sun God Nika <span>— the warrior of liberation</span></p>
+      </div>
+    </div>
+  </section>
 
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="Shopping bag">
-  <button class="close" id="drawerClose" type="button" aria-label="Close bag">×</button>
-  <h2>Your bag</h2>
+  <!-- LOOKBOOK -->
+  <section class="section lookbook" id="lookbook">
+    <div class="wrap">
+      <p class="eyebrow">Lookbook</p>
+      <h2 class="reveal reveal-clip">Three fruits, one silhouette.</h2>
+      <p class="lede">The real pairs from the collection — purple and green for Luffy, flame orange for Ace, berry red for Law. Same shoe, three Devil Fruits.</p>
+      <div class="look-strip">
+        <figure class="reveal reveal-scale"><img src="https://www.sneakerfiles.com/wp-content/uploads/2025/12/one-piece-nike-air-max-plus-gomu-gomu-IR0968-500-1024x725.jpg" alt="Nike Air Max Plus Gomu Gomu pair, Space Purple and Atomic Green" loading="lazy"></figure>
+        <figure class="reveal reveal-scale"><img src="https://www.sneakerfiles.com/wp-content/uploads/2025/12/one-piece-nike-air-max-plus-mera-mera-IW1283-800-1024x725.jpg" alt="Nike Air Max Plus Mera Mera pair, brilliant orange" loading="lazy"></figure>
+        <figure class="reveal reveal-scale"><img src="https://www.sneakerfiles.com/wp-content/uploads/2025/12/one-piece-nike-air-max-plus-ope-ope-IW1282-600-1024x725.jpg" alt="Nike Air Max Plus Ope Ope pair, very berry" loading="lazy"></figure>
+      </div>
+      <p class="look-cap">Swipe sideways on your phone to see all three. Photos: Sneaker Files.</p>
+    </div>
+  </section>
+
+  <!-- DETAILS -->
+  <section class="section" id="details">
+    <div class="wrap">
+      <p class="eyebrow">Details · What makes it a Plus</p>
+      <h2 class="reveal reveal-clip">Built like the real ones.</h2>
+      <div class="steps">
+        <div class="step reveal reveal-up">
+          <div class="step-num">01</div>
+          <h3>Re-tooled upper</h3>
+          <p>The wavy TPU cage and mesh from the 1998 original, re-cut for the collection with a new tonal blocking — here in purple, green and lime.</p>
+        </div>
+        <div class="step reveal reveal-up">
+          <div class="step-num">02</div>
+          <h3>Tuned Air</h3>
+          <p>Visible Air units in the heel and forefoot, tuned for the Plus's signature ride. The same cushioning under all four fruits.</p>
+        </div>
+        <div class="step reveal reveal-up">
+          <div class="step-num">03</div>
+          <h3>Devil Fruit swirls</h3>
+          <p>The upper isn't just purple — the whole cage is re-tooled with the swirl pattern of a Devil Fruit's skin, the same swirls on every fruit in the manga.</p>
+        </div>
+        <div class="step reveal reveal-up">
+          <div class="step-num">04</div>
+          <h3>Jolly Roger tongue</h3>
+          <p>The tongue carries a Nike-branded Jolly Roger — Nike's Swoosh on the Straw Hats' pirate flag. The one detail only fans notice up close.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="news" aria-label="Devil Fruits drop list">
+    <div class="wrap news-in">
+      <h2>Get the next<br>Devil Fruit drop first.</h2>
+      <form class="news-form" id="newsForm" novalidate>
+        <label for="newsEmail" style="position:absolute;left:-9999px">Email address</label>
+        <input type="email" id="newsEmail" name="email" placeholder="you@example.com" autocomplete="email">
+        <button class="btn dark" type="submit">Sign me up</button>
+        <p class="news-msg" id="newsMsg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <a class="wordmark" href="#top">Nike <span>×</span> One Piece</a>
+      <div class="foot-links">
+        <a href="#drops">Drops</a>
+        <a href="#story">The Fruit</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#details">Details</a>
+        <a href="https://www.nike.com/launch" target="_blank" rel="noopener">SNKRS</a>
+      </div>
+    </div>
+    <p class="foot-small"><strong>Demo site.</strong> Not affiliated with Nike, Toei Animation or Shueisha. The Gomu Gomu, Mera Mera and Ope Ope Air Max Plus are real releases from the Nike x One Piece collection (September 2026). Only the fourth option — Chopper's Hito Hito colourway — is an imagined concept. Real collection details: <a href="https://about.nike.com/en/newsroom/releases/nike-one-piece-collection-transforms-imagination-into-motion-for-adventurers-everywhere" target="_blank" rel="noopener">Nike News</a> · <a href="https://www.sneakerfiles.com/one-piece-nike-air-max-plus-devil-fruits-2026/" target="_blank" rel="noopener">Sneaker Files</a>. Built as a demo to show what a premium product page can look like.</p>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Your bag">
+  <div class="drawer-head"><h3>Your bag</h3><button class="drawer-close" id="drawerClose" type="button">Close</button></div>
   <div class="bag-items" id="bagItems"><p class="bag-empty">Your bag is empty. Pick a fruit, pick a size, and the crew sets sail.</p></div>
-  <div class="bag-foot" id="bagFoot" style="display:none">
-    <div class="row"><span>Total</span><span id="bagTotal">$0</span></div>
-    <button class="checkout" id="checkoutBtn" type="button">Checkout — demo only</button>
-  </div>
+  <div class="bag-total"><span>Total</span><span id="bagTotal">$0</span></div>
+  <button class="btn" id="checkoutBtn" type="button" style="width:100%;text-align:center">Checkout — demo only</button>
 </aside>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
-  /* load-in: headline rises line by line */
-  requestAnimationFrame(function(){ document.getElementById('heroTitle').classList.add('loaded'); });
-  /* tap the shoe (touch screens): Gear 5 bounce */
-  shoe.addEventListener('click',function(){
-    shoe.classList.remove('swap'); void shoe.offsetWidth; shoe.classList.add('swap');
-  });
-  /* mouse tilt: the shoe follows your cursor, just a little */
-  var hero=document.querySelector('.hero'), shoe=document.querySelector('.hero-shoe');
-  var fine=window.matchMedia('(pointer:fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(fine){
-    hero.addEventListener('mousemove',function(e){
-      var r=hero.getBoundingClientRect();
-      var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-      shoe.style.transform='rotateY('+(x*10)+'deg) rotateX('+(-y*8)+'deg)';
-    });
-    hero.addEventListener('mouseleave',function(){ shoe.style.transform=''; });
+  "use strict";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
+
+  /* Hero entrance once */
+  var hero = document.getElementById("hero");
+  hero.classList.add("loaded");
+
+  /* Scroll reveal — varied, not one fade on every section */
+  var revealEls = document.querySelectorAll(".reveal");
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(function(el){ io.observe(el); });
   }
-  /* scroll parallax: title drifts up slower than the shoe */
-  var title=document.getElementById('heroTitle'), ticking=false;
+
+  /* Scroll parallax: hero photo drifts slower than the page */
+  var heroImg = document.getElementById("heroImg");
+  var ticking = false;
   function onScroll(){
-    if(ticking) return; ticking=true;
+    if (ticking || reduceMotion) return; ticking = true;
     requestAnimationFrame(function(){
-      var y=window.scrollY;
-      if(y<window.innerHeight){
-        title.style.transform='translateY('+(y*.28)+'px)';
-        shoe.style.marginTop=(-y*.08)+'px';
-      }
-      ticking=false;
+      var y = window.scrollY;
+      if (y < window.innerHeight) { heroImg.style.marginTop = (y * 0.12) + "px"; }
+      ticking = false;
     });
   }
-  window.addEventListener('scroll',onScroll,{passive:true});
-  /* staggered reveals, different motion per section */
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
-  },{threshold:.15});
-  document.querySelectorAll('.rv').forEach(function(el,i){ el.style.transitionDelay=(Math.min(i%4,3)*80)+'ms'; io.observe(el); });
-  var FRUITS={
-    gomu:{name:'Hito Hito no Mi, Model: Nika',short:'Nika',price:180,accent:'#7B4BD6',label:'Hito Hito no Mi, Model: Nika · $180',img:'https://www.sneakerfiles.com/wp-content/uploads/2025/12/one-piece-nike-air-max-plus-gomu-gomu-IR0968-500-1-1024x725.jpg'},
-    hito:{name:'Hito Hito no Mi (Chopper concept)',short:'Hito Hito',price:180,accent:'#D94F5C',label:'Hito Hito no Mi · $180',img:'https://static.nike.com/a/images/t_PDP_1280_v1/196a2931-d06f-41b2-a636-7afe5f95cbc9/NIKE+AIR+MAX+PLUS.png'},
-    mera:{name:'Mera Mera no Mi',short:'Mera Mera',price:180,accent:'#F06A1D',label:'Mera Mera no Mi · $180',img:'https://www.sneakerfiles.com/wp-content/uploads/2025/12/one-piece-nike-air-max-plus-mera-mera-IW1283-800-1024x725.jpg'},
-    ope:{name:'Ope Ope no Mi',short:'Ope Ope',price:210,accent:'#B3123F',label:'Ope Ope no Mi · $210',img:'https://www.sneakerfiles.com/wp-content/uploads/2025/12/one-piece-nike-air-max-plus-ope-ope-IW1282-600-1024x725.jpg'}
-  };
-  var current='gomu', size=null, bag=[];
-  var root=document.documentElement;
-  /* sizes */
-  var sizesEl=document.getElementById('sizes');
-  ['7','8','9','10','11','12','13'].forEach(function(s){
-    var b=document.createElement('button');
-    b.type='button'; b.className='size'; b.textContent='US '+s;
-    b.addEventListener('click',function(){
-      size=s; document.querySelectorAll('.size').forEach(function(x){x.classList.remove('on')});
-      b.classList.add('on'); document.getElementById('buyNote').classList.remove('show');
-    });
-    sizesEl.appendChild(b);
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* Mobile menu */
+  var menuBtn = document.getElementById("menuBtn");
+  var mobileNav = document.getElementById("mobileNav");
+  menuBtn.addEventListener("click", function(){
+    var open = mobileNav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.textContent = open ? "Close" : "Menu";
   });
-  /* fruit switcher: one accent, one name, one price */
-  document.querySelectorAll('.fruit').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      document.querySelectorAll('.fruit').forEach(function(x){x.classList.remove('on')});
-      btn.classList.add('on');
-      current=btn.getAttribute('data-fruit');
-      var f=FRUITS[current];
-      root.style.setProperty('--accent',f.accent);
-      document.getElementById('cornerFruit').textContent=f.name;
-      document.getElementById('cornerPrice').textContent='$'+f.price;
-      document.getElementById('priceLabel').textContent=f.label;
-      var pv=document.getElementById('priceVal');
-      pv.textContent='$'+f.price; pv.classList.remove('price-pop'); void pv.offsetWidth; pv.classList.add('price-pop');
-      var hi=document.getElementById('heroImg');
-      hi.src=f.img;
-      var hs=document.querySelector('.hero-shoe');
-      hs.classList.remove('swap'); void hs.offsetWidth; hs.classList.add('swap');
+  mobileNav.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){
+      mobileNav.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.textContent = "Menu";
     });
   });
-  /* bag */
-  var toast=document.getElementById('toast'), t;
-  function showToast(msg){ toast.textContent=msg; toast.classList.add('show'); clearTimeout(t); t=setTimeout(function(){toast.classList.remove('show')},2600); }
+
+  /* Toast */
+  var toast = document.getElementById("toast"), toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2800);
+  }
+
+  /* Bag */
+  var bag = [];
+  var bagCount = document.getElementById("bagCount");
+  var bagItems = document.getElementById("bagItems");
+  var bagTotal = document.getElementById("bagTotal");
+  var drawer = document.getElementById("drawer");
+  var overlay = document.getElementById("overlay");
+
   function renderBag(){
-    var items=document.getElementById('bagItems'), foot=document.getElementById('bagFoot');
-    document.getElementById('bagCount').textContent=bag.length;
-    if(!bag.length){ items.innerHTML='<p class="bag-empty">Your bag is empty. Pick a fruit, pick a size, and the crew sets sail.</p>'; foot.style.display='none'; return; }
-    var total=0, html='';
-    bag.forEach(function(it,i){
-      total+=it.price;
-      html+='<div class="bag-item"><img src="'+it.img+'" alt=""><div><h4>Air Max Plus — '+it.name+'</h4><p>US '+it.size+' · Men\'s<br>'+(it.concept?'Fan concept':'Real release')+'</p></div><button class="rm" type="button" data-i="'+i+'">Remove</button></div>';
+    bagCount.textContent = bag.length;
+    if (!bag.length) {
+      bagItems.innerHTML = '<p class="bag-empty">Your bag is empty. Pick a fruit, pick a size, and the crew sets sail.</p>';
+      bagTotal.textContent = "$0";
+      return;
+    }
+    var total = 0, html = "";
+    bag.forEach(function(item, i){
+      total += item.price;
+      html += '<div class="bag-item"><img src="' + item.img + '" alt=""><div><strong>' + item.name + '</strong><br>US ' + item.size + ' · ' + (item.concept ? 'Fan concept' : 'Real release') + '</div><button class="rm" type="button" data-i="' + i + '">Remove</button></div>';
     });
-    items.innerHTML=html;
-    document.getElementById('bagTotal').textContent='$'+total;
-    foot.style.display='block';
-    items.querySelectorAll('.rm').forEach(function(b){
-      b.addEventListener('click',function(){ bag.splice(+b.getAttribute('data-i'),1); renderBag(); });
+    bagItems.innerHTML = html;
+    bagTotal.textContent = "$" + total;
+    bagItems.querySelectorAll(".rm").forEach(function(b){
+      b.addEventListener("click", function(){ bag.splice(+b.getAttribute("data-i"), 1); renderBag(); });
     });
   }
-  document.getElementById('addBag').addEventListener('click',function(){
-    if(!size){ document.getElementById('buyNote').classList.add('show'); sizesEl.scrollIntoView({behavior:'smooth',block:'center'}); return; }
-    var f=FRUITS[current];
-    bag.push({name:f.name,price:f.price,size:size,img:f.img,concept:current==='hito'});
-    renderBag(); showToast(f.short+' · US '+size+' added to your bag');
-    openDrawer();
+  function openDrawer(){ drawer.classList.add("open"); overlay.classList.add("show"); }
+  function closeDrawer(){ drawer.classList.remove("open"); overlay.classList.remove("show"); }
+  document.getElementById("bagBtn").addEventListener("click", openDrawer);
+  document.getElementById("drawerClose").addEventListener("click", closeDrawer);
+  overlay.addEventListener("click", closeDrawer);
+  document.getElementById("checkoutBtn").addEventListener("click", function(){
+    if (!bag.length) { showToast("Your bag is empty — add a pair first."); return; }
+    showToast("Demo checkout — no order was placed.");
   });
-  var drawer=document.getElementById('drawer'), scrim=document.getElementById('scrim');
-  function openDrawer(){ drawer.classList.add('open'); scrim.classList.add('show'); }
-  function closeDrawer(){ drawer.classList.remove('open'); scrim.classList.remove('show'); }
-  document.getElementById('bagBtn').addEventListener('click',openDrawer);
-  document.getElementById('drawerClose').addEventListener('click',closeDrawer);
-  scrim.addEventListener('click',closeDrawer);
-  document.getElementById('checkoutBtn').addEventListener('click',function(){
-    showToast('Demo checkout — no order was placed');
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeDrawer(); });
+
+  /* Fruits: tapping a card re-themes the whole page */
+  var FRUITS = {
+    gomu: { name: "Hito Hito no Mi, Model: Nika", short: "Nika", price: 180, accent: "#7B4BD6", img: "https://www.sneakerfiles.com/wp-content/uploads/2025/12/one-piece-nike-air-max-plus-gomu-gomu-IR0968-500-1-1024x725.jpg" },
+    mera: { name: "Mera Mera no Mi", short: "Mera Mera", price: 180, accent: "#F06A1D", img: "https://www.sneakerfiles.com/wp-content/uploads/2025/12/one-piece-nike-air-max-plus-mera-mera-IW1283-800-1024x725.jpg" },
+    ope: { name: "Ope Ope no Mi", short: "Ope Ope", price: 210, accent: "#B3123F", img: "https://www.sneakerfiles.com/wp-content/uploads/2025/12/one-piece-nike-air-max-plus-ope-ope-IW1282-600-1024x725.jpg" },
+    hito: { name: "Hito Hito no Mi (Chopper concept)", short: "Hito Hito", price: 180, accent: "#D94F5C", img: "https://static.nike.com/a/images/t_PDP_1280_v1/196a2931-d06f-41b2-a636-7afe5f95cbc9/NIKE+AIR+MAX+PLUS.png" }
+  };
+
+  function setFruit(key){
+    var f = FRUITS[key];
+    if (!f) return;
+    root.style.setProperty("--accent", f.accent);
+    document.getElementById("cornerFruit").textContent = f.name;
+    document.getElementById("cornerPrice").textContent = "$" + f.price;
+    heroImg.src = f.img;
+    heroImg.classList.remove("swap"); void heroImg.offsetWidth; heroImg.classList.add("swap");
+    document.querySelectorAll(".product").forEach(function(card){
+      card.classList.toggle("on", card.getAttribute("data-fruit") === key);
+    });
+  }
+
+  /* Products: tap card = pick that fruit; size select + add to bag (size required) */
+  document.querySelectorAll(".product").forEach(function(card){
+    var key = card.getAttribute("data-fruit");
+    var sizeBtns = card.querySelectorAll(".size-btn");
+    var error = card.querySelector(".size-error");
+    var selected = null;
+    card.querySelector(".photo").addEventListener("click", function(){ setFruit(key); });
+    card.querySelector(".product-name").addEventListener("click", function(){ setFruit(key); });
+    sizeBtns.forEach(function(btn){
+      btn.addEventListener("click", function(){
+        sizeBtns.forEach(function(b){ b.classList.remove("selected"); b.setAttribute("aria-pressed", "false"); });
+        btn.classList.add("selected");
+        btn.setAttribute("aria-pressed", "true");
+        selected = btn.textContent.trim();
+        error.classList.remove("show");
+      });
+    });
+    card.querySelector(".add-btn").addEventListener("click", function(){
+      if (!selected) {
+        error.classList.add("show");
+        showToast("Pick a size first.");
+        return;
+      }
+      setFruit(key);
+      bag.push({ name: card.dataset.name, price: parseInt(card.dataset.price, 10), size: selected, img: FRUITS[key].img, concept: key === "hito" });
+      renderBag();
+      showToast(FRUITS[key].short + " — US " + selected + " added to your bag.");
+      openDrawer();
+    });
   });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeDrawer(); });
+
+  /* Newsletter: real validation + success state */
+  var form = document.getElementById("newsForm");
+  var email = document.getElementById("newsEmail");
+  var msg = document.getElementById("newsMsg");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var val = email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+      msg.textContent = "Enter a valid email address, like you@example.com.";
+      msg.className = "news-msg error";
+      email.focus();
+      return;
+    }
+    msg.textContent = "You're on the list — the next Devil Fruit drop is coming to " + val + ".";
+    msg.className = "news-msg success";
+    form.querySelector("button[type=submit]").textContent = "You're in";
+    email.value = "";
+  });
+
   renderBag();
 })();
 </script>
