@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nike Air Max Plus — Hito Hito no Mi | One Piece Concept</title>
+<meta name="description" content="Fan concept demo: the Nike Air Max Plus imagined as the Hito Hito no Mi — Chopper's Devil Fruit. Part of the Nike x One Piece Devil Fruits collection.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5EFE4; --ink:#1E1710; --muted:#6E6257; --line:#DDD3C2;
+  --accent:#D94F5C; --accent-ink:#fff; --pink:#F2A7B8; --tan:#B98A56; --brown:#7A4A21;
+  --glass:rgba(245,239,228,.72);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--accent);color:#fff}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.display{font-family:'Anton',sans-serif;font-weight:400;letter-spacing:.01em;text-transform:uppercase;line-height:.92}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.eyebrow b{color:var(--accent)}
+/* ---------- top bar ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,4vw,56px);mix-blend-mode:normal}
+.logo{font-family:'Anton',sans-serif;font-size:22px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
+.logo span{color:var(--accent)}
+.bag-btn{position:relative;border:1px solid var(--ink);background:transparent;color:var(--ink);padding:10px 18px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-radius:999px}
+.bag-btn:hover{background:var(--ink);color:var(--paper)}
+.bag-count{position:absolute;top:-8px;right:-6px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+/* ---------- hero: 60% empty space, one headline, floating shoe ---------- */
+.hero{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding-top:96px;overflow:hidden}
+.hero-corners{position:absolute;inset:96px clamp(20px,4vw,56px) auto;display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);z-index:2}
+.hero-corners span b{color:var(--ink)}
+.hero-shoe{position:relative;z-index:1;width:min(920px,88vw);margin:0 auto -2vw;filter:drop-shadow(0 42px 34px rgba(30,23,16,.28));animation:float 7s ease-in-out infinite}
+.hero-shoe img{width:100%;height:auto}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-14px) rotate(.4deg)}}
+@media (prefers-reduced-motion:reduce){.hero-shoe{animation:none}}
+.hero-title{position:relative;z-index:0;font-size:clamp(64px,13.5vw,218px);text-align:center;white-space:nowrap;letter-spacing:.005em}
+.hero-title .row2{display:block;color:transparent;-webkit-text-stroke:2px var(--ink)}
+.hero-title .row2 em{font-style:normal;color:var(--accent);-webkit-text-stroke:0}
+.hero-sub{max-width:520px;margin:26px auto 0;text-align:center;font-size:17px;line-height:1.55;color:var(--muted)}
+.hero-sub strong{color:var(--ink)}
+/* ---------- glass buy bar: the one UI element ---------- */
+.buybar{position:sticky;bottom:18px;z-index:40;margin:34px auto 0;width:min(860px,calc(100% - 32px));background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(30,23,16,.14);border-radius:18px;padding:14px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;box-shadow:0 18px 44px rgba(30,23,16,.16)}
+.buybar .price{font-family:'Anton',sans-serif;font-size:30px;line-height:1}
+.buybar .price small{display:block;font-family:'Archivo',sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sizes{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.size{min-width:44px;height:44px;padding:0 10px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:13px;font-weight:700}
+.size:hover{border-color:var(--ink)}
+.size.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.addbag{margin-left:auto;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:0 26px;height:48px;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.addbag:hover{filter:brightness(.94)}
+.buy-note{width:100%;font-size:12px;color:var(--muted);display:none}
+.buy-note.show{display:block}
+/* ---------- fruit switcher ---------- */
+.fruits{padding:clamp(72px,10vw,140px) 0 clamp(40px,5vw,72px)}
+.fruits-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.fruits-head h2{font-size:clamp(38px,5vw,72px)}
+.fruit-list{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.fruit{border:0;border-right:1px solid var(--line);background:transparent;text-align:left;padding:26px 22px 30px;position:relative;transition:background .3s}
+.fruit:last-child{border-right:0}
+.fruit:hover{background:rgba(30,23,16,.04)}
+.fruit.on{background:var(--ink);color:var(--paper)}
+.fruit .dot{width:14px;height:14px;border-radius:50%;background:var(--c);margin-bottom:18px;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
+.fruit h3{font-family:'Anton',sans-serif;font-size:clamp(19px,1.8vw,26px);text-transform:uppercase;line-height:1.05;margin-bottom:10px}
+.fruit p{font-size:14px;line-height:1.5;color:var(--muted)}
+.fruit.on p{color:#CFC6B8}
+.fruit .meta{margin-top:16px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.fruit .meta span{color:var(--c)}
+.fruit .tag{position:absolute;top:16px;right:16px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:4px 9px;opacity:.75}
+/* ---------- the fruit story: split, no cards ---------- */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px);padding:clamp(56px,8vw,110px) 0;align-items:center}
+.story figure{position:relative}
+.story figure img{width:100%;border-radius:6px}
+.story figure figcaption{margin-top:12px;font-size:12px;color:var(--muted);letter-spacing:.06em}
+.story h2{font-size:clamp(36px,4.4vw,64px);margin:18px 0 22px}
+.story p{font-size:17px;line-height:1.65;color:#3A322A;margin-bottom:16px}
+.story p strong{color:var(--ink)}
+.story .fact{border-top:1px solid var(--line);padding-top:18px;margin-top:26px;display:flex;gap:32px;flex-wrap:wrap}
+.story .fact div b{display:block;font-family:'Anton',sans-serif;font-size:26px}
+.story .fact div span{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+/* ---------- details: numbered list, not cards ---------- */
+.details{padding:clamp(40px,6vw,90px) 0 clamp(72px,9vw,130px)}
+.details h2{font-size:clamp(38px,5vw,72px);margin:18px 0 8px}
+.details .lede{font-size:17px;color:var(--muted);max-width:560px;line-height:1.6;margin-bottom:44px}
+.spec{border-top:1px solid var(--ink);display:grid;grid-template-columns:64px 1fr 1fr;gap:20px;padding:26px 0;align-items:baseline}
+.spec:last-child{border-bottom:1px solid var(--ink)}
+.spec .n{font-family:'Anton',sans-serif;font-size:22px;color:var(--accent)}
+.spec h3{font-size:20px;font-weight:700}
+.spec p{font-size:15px;line-height:1.6;color:var(--muted)}
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--ink);padding:44px 0 56px}
+.foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.foot h3{font-family:'Anton',sans-serif;font-size:28px;text-transform:uppercase;margin-bottom:12px}
+.foot p{font-size:14px;line-height:1.65;color:var(--muted);max-width:520px}
+.foot a{font-weight:700}
+.foot .links{display:flex;gap:22px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.foot .links a{text-decoration:none}
+.foot .links a:hover{color:var(--accent)}
+/* ---------- bag drawer + toast ---------- */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);background:var(--paper);z-index:80;transform:translateX(102%);transition:transform .45s cubic-bezier(.22,1,.36,1);padding:26px;display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(30,23,16,.2)}
+.drawer.open{transform:none}
+.drawer h2{font-family:'Anton',sans-serif;font-size:32px;text-transform:uppercase}
+.drawer .close{position:absolute;top:20px;right:20px;border:1px solid var(--ink);background:none;width:38px;height:38px;border-radius:50%;font-size:18px}
+.bag-items{flex:1;overflow:auto;margin-top:24px}
+.bag-item{display:flex;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.bag-item img{width:84px;height:84px;object-fit:cover;border-radius:8px;background:#fff}
+.bag-item h4{font-size:15px;margin-bottom:4px}
+.bag-item p{font-size:13px;color:var(--muted);line-height:1.5}
+.bag-item .rm{margin-left:auto;border:0;background:none;font-size:12px;font-weight:700;text-decoration:underline;color:var(--muted)}
+.bag-empty{color:var(--muted);font-size:15px;line-height:1.6;margin-top:24px}
+.bag-foot{border-top:1px solid var(--ink);padding-top:18px}
+.bag-foot .row{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-bottom:14px}
+.checkout{width:100%;background:var(--ink);color:var(--paper);border:0;border-radius:12px;height:52px;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:13px 22px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.35s;z-index:90;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.scrim{position:fixed;inset:0;background:rgba(30,23,16,.4);z-index:70;opacity:0;pointer-events:none;transition:.3s}
+.scrim.show{opacity:1;pointer-events:auto}
+@media (max-width:860px){
+  .hero-corners{inset:84px 20px auto}
+  .fruit-list{grid-template-columns:1fr 1fr}
+  .fruit:nth-child(2){border-right:0}
+  .fruit:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .story{grid-template-columns:1fr}
+  .spec{grid-template-columns:40px 1fr}
+  .spec p{grid-column:2}
+  .addbag{width:100%;margin-left:0}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#">Nike <span>×</span> One Piece</a>
+  <button class="bag-btn" id="bagBtn" type="button">Bag <span class="bag-count" id="bagCount">0</span></button>
+</header>
+
+<!-- 01 HERO -->
+<section class="hero">
+  <div class="hero-corners">
+    <span>Air Max Plus · <b id="cornerFruit">Hito Hito no Mi</b></span>
+    <span>Devil Fruits · <b>04</b></span>
+    <span><b id="cornerPrice">$180</b> · Concept</span>
+  </div>
+  <div class="hero-shoe">
+    <img id="heroImg" src="https://static.nike.com/a/images/t_PDP_1280_v1/196a2931-d06f-41b2-a636-7afe5f95cbc9/NIKE+AIR+MAX+PLUS.png" alt="Nike Air Max Plus in warm tan — the Hito Hito no Mi concept colourway">
+  </div>
+  <h1 class="hero-title display">Hito Hito<br><span class="row2">no <em>Mi</em></span></h1>
+  <p class="hero-sub">The Human-Human Fruit, worn by the Straw Hats' doctor. A reindeer that ate the fruit and learned to heal — now an Air Max Plus in <strong>warm tan, soft pink and sky blue</strong>.</p>
+  <div class="buybar" id="buybar">
+    <div class="price"><small id="priceLabel">Hito Hito no Mi · $180</small><span id="priceVal">$180</span></div>
+    <div class="sizes" id="sizes" role="group" aria-label="Choose a size"></div>
+    <button class="addbag" id="addBag" type="button">Add to bag</button>
+    <p class="buy-note" id="buyNote">Pick a size first — the fruit only fits one pair of feet.</p>
+  </div>
+</section>
+
+<!-- 02 THE FRUITS -->
+<section class="fruits"><div class="wrap">
+  <div class="fruits-head">
+    <div>
+      <p class="eyebrow"><b>Devil Fruits</b> · Four powers, one silhouette</p>
+      <h2 class="display">Pick your fruit</h2>
+    </div>
+    <p style="max-width:340px;font-size:15px;line-height:1.6;color:var(--muted)">Three of these really dropped in September 2026. The fourth — Hito Hito — is a fan concept, imagined the way Nike re-tooled the other three.</p>
+  </div>
+  <div class="fruit-list" id="fruitList">
+    <button class="fruit on" type="button" data-fruit="hito" style="--c:#D94F5C">
+      <span class="tag">Concept</span><span class="dot"></span>
+      <h3>Hito Hito no Mi</h3><p>Chopper's fruit. Warm tan fur, a pink hat, a blue nose — the doctor of the crew.</p>
+      <div class="meta"><span>$180</span> · Concept</div>
+    </button>
+    <button class="fruit" type="button" data-fruit="gomu" style="--c:#7B4BD6">
+      <span class="tag">Real</span><span class="dot"></span>
+      <h3>Gomu Gomu no Mi</h3><p>Luffy's fruit. Space purple and atomic green — rubber, stretched to the limit.</p>
+      <div class="meta"><span>$180</span> · SNKRS · Sep 25</div>
+    </button>
+    <button class="fruit" type="button" data-fruit="mera" style="--c:#F06A1D">
+      <span class="tag">Real</span><span class="dot"></span>
+      <h3>Mera Mera no Mi</h3><p>Ace's flame fruit. Brilliant orange and kumquat — fire you can wear.</p>
+      <div class="meta"><span>$180</span> · Asia + MX · Sep 12</div>
+    </button>
+    <button class="fruit" type="button" data-fruit="ope" style="--c:#B3123F">
+      <span class="tag">Real</span><span class="dot"></span>
+      <h3>Ope Ope no Mi</h3><p>Law's fruit. Very berry and sport red — the surgeon's room, on foot.</p>
+      <div class="meta"><span>$210</span> · 4 US stores · Sep 19</div>
+    </button>
+  </div>
+</div></section>
+
+<!-- 03 THE FRUIT STORY -->
+<section class="story wrap">
+  <figure>
+    <img src="https://smucisneakers.com/uploads/Nike-Air-Max-Plus-Flax-FZ8815-200-1068x762-Photoroom.jpg" alt="Pair of tan Nike Air Max Plus sneakers, side by side">
+    <figcaption>Air Max Plus “Flax” — the tan base this concept is built on. Photo: retailer product shot.</figcaption>
+  </figure>
+  <div>
+    <p class="eyebrow"><b>The fruit</b> · Tony Tony Chopper</p>
+    <h2 class="display">A reindeer<br>who became<br>a doctor</h2>
+    <p>Chopper ate the <strong>Hito Hito no Mi</strong> and gained human intelligence — then spent his life learning medicine so no one else would suffer the way he did. That's the whole idea behind this colourway: warm and soft on the outside, serious about the work underneath.</p>
+    <p>The tan upper is his fur. The pink is the hat with the white X. The blue is the nose. The Tuned Air underneath does what Chopper does — it carries the weight so you don't have to.</p>
+    <div class="fact">
+      <div><b>1998</b><span>Air Max Plus debut</span></div>
+      <div><b>3</b><span>Real One Piece drops</span></div>
+      <div><b>1</b><span>Concept — this one</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 DETAILS -->
+<section class="details"><div class="wrap">
+  <p class="eyebrow"><b>Details</b> · What makes it a Plus</p>
+  <h2 class="display">Built like the real ones</h2>
+  <p class="lede">Nike re-tooled the Air Max Plus upper for the One Piece collection. This concept follows the same build — nothing invented about the shoe itself.</p>
+  <div class="spec"><span class="n">01</span><h3>Re-tooled upper</h3><p>The wavy TPU cage and mesh from the 1998 original, re-cut for the collection with a new tonal blocking — here in tan, pink and blue.</p></div>
+  <div class="spec"><span class="n">02</span><h3>Tuned Air</h3><p>Visible Air units in the heel and forefoot, tuned for the Plus's signature ride. The same cushioning under all four fruits.</p></div>
+  <div class="spec"><span class="n">03</span><h3>The hat, on the heel</h3><p>Concept detail: a pink heel tab with a white X, the way Chopper wears it. The one part of this shoe that doesn't exist yet.</p></div>
+  <div class="spec"><span class="n">04</span><h3>Devil Fruit insole</h3><p>Concept detail: a swirl-pattern insole, the way Devil Fruits look in the manga — visible only to the person wearing them.</p></div>
+</div></section>
+
+<footer><div class="wrap foot">
+  <div>
+    <h3>Nike × One Piece</h3>
+    <p><strong>Unofficial fan concept demo.</strong> Not affiliated with Nike, Toei Animation or Shueisha. The Gomu Gomu, Mera Mera and Ope Ope Air Max Plus are real releases from the Nike x One Piece collection (September 2026). The Hito Hito no Mi colourway is imagined — it was never released. Real collection details: <a href="https://about.nike.com/en/newsroom/releases/nike-one-piece-collection-transforms-imagination-into-motion-for-adventurers-everywhere" target="_blank" rel="noopener">Nike News</a> · <a href="https://www.sneakerfiles.com/one-piece-nike-air-max-plus-devil-fruits-2026/" target="_blank" rel="noopener">Sneaker Files</a>. Built as a demo to show what a premium product page can look like.</p>
+  </div>
+  <div class="links">
+    <a href="#buybar">Buy</a>
+    <a href="https://www.nike.com/w?q=air%20max%20plus" target="_blank" rel="noopener">Nike</a>
+    <a href="https://www.nike.com/launch" target="_blank" rel="noopener">SNKRS</a>
+  </div>
+</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag">
+  <button class="close" id="drawerClose" type="button" aria-label="Close bag">×</button>
+  <h2>Your bag</h2>
+  <div class="bag-items" id="bagItems"><p class="bag-empty">Your bag is empty. Pick a fruit, pick a size, and the crew sets sail.</p></div>
+  <div class="bag-foot" id="bagFoot" style="display:none">
+    <div class="row"><span>Total</span><span id="bagTotal">$0</span></div>
+    <button class="checkout" id="checkoutBtn" type="button">Checkout — demo only</button>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var FRUITS={
+    hito:{name:'Hito Hito no Mi',short:'Hito Hito',price:180,accent:'#D94F5C',label:'Hito Hito no Mi · $180',img:'https://static.nike.com/a/images/t_PDP_1280_v1/196a2931-d06f-41b2-a636-7afe5f95cbc9/NIKE+AIR+MAX+PLUS.png'},
+    gomu:{name:'Gomu Gomu no Mi',short:'Gomu Gomu',price:180,accent:'#7B4BD6',label:'Gomu Gomu no Mi · $180',img:'https://static.nike.com/a/images/t_PDP_1280_v1/196a2931-d06f-41b2-a636-7afe5f95cbc9/NIKE+AIR+MAX+PLUS.png'},
+    mera:{name:'Mera Mera no Mi',short:'Mera Mera',price:180,accent:'#F06A1D',label:'Mera Mera no Mi · $180',img:'https://static.nike.com/a/images/t_PDP_1280_v1/196a2931-d06f-41b2-a636-7afe5f95cbc9/NIKE+AIR+MAX+PLUS.png'},
+    ope:{name:'Ope Ope no Mi',short:'Ope Ope',price:210,accent:'#B3123F',label:'Ope Ope no Mi · $210',img:'https://static.nike.com/a/images/t_PDP_1280_v1/196a2931-d06f-41b2-a636-7afe5f95cbc9/NIKE+AIR+MAX+PLUS.png'}
+  };
+  var current='hito', size=null, bag=[];
+  var root=document.documentElement;
+  /* sizes */
+  var sizesEl=document.getElementById('sizes');
+  ['7','8','9','10','11','12','13'].forEach(function(s){
+    var b=document.createElement('button');
+    b.type='button'; b.className='size'; b.textContent='US '+s;
+    b.addEventListener('click',function(){
+      size=s; document.querySelectorAll('.size').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on'); document.getElementById('buyNote').classList.remove('show');
+    });
+    sizesEl.appendChild(b);
+  });
+  /* fruit switcher: one accent, one name, one price */
+  document.querySelectorAll('.fruit').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.fruit').forEach(function(x){x.classList.remove('on')});
+      btn.classList.add('on');
+      current=btn.getAttribute('data-fruit');
+      var f=FRUITS[current];
+      root.style.setProperty('--accent',f.accent);
+      document.getElementById('cornerFruit').textContent=f.name;
+      document.getElementById('cornerPrice').textContent='$'+f.price;
+      document.getElementById('priceLabel').textContent=f.label;
+      document.getElementById('priceVal').textContent='$'+f.price;
+    });
+  });
+  /* bag */
+  var toast=document.getElementById('toast'), t;
+  function showToast(msg){ toast.textContent=msg; toast.classList.add('show'); clearTimeout(t); t=setTimeout(function(){toast.classList.remove('show')},2600); }
+  function renderBag(){
+    var items=document.getElementById('bagItems'), foot=document.getElementById('bagFoot');
+    document.getElementById('bagCount').textContent=bag.length;
+    if(!bag.length){ items.innerHTML='<p class="bag-empty">Your bag is empty. Pick a fruit, pick a size, and the crew sets sail.</p>'; foot.style.display='none'; return; }
+    var total=0, html='';
+    bag.forEach(function(it,i){
+      total+=it.price;
+      html+='<div class="bag-item"><img src="'+it.img+'" alt=""><div><h4>Air Max Plus — '+it.name+'</h4><p>US '+it.size+' · Men\'s<br>'+(it.concept?'Fan concept':'Real release')+'</p></div><button class="rm" type="button" data-i="'+i+'">Remove</button></div>';
+    });
+    items.innerHTML=html;
+    document.getElementById('bagTotal').textContent='$'+total;
+    foot.style.display='block';
+    items.querySelectorAll('.rm').forEach(function(b){
+      b.addEventListener('click',function(){ bag.splice(+b.getAttribute('data-i'),1); renderBag(); });
+    });
+  }
+  document.getElementById('addBag').addEventListener('click',function(){
+    if(!size){ document.getElementById('buyNote').classList.add('show'); sizesEl.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+    var f=FRUITS[current];
+    bag.push({name:f.name,price:f.price,size:size,img:f.img,concept:current==='hito'});
+    renderBag(); showToast(f.short+' · US '+size+' added to your bag');
+    openDrawer();
+  });
+  var drawer=document.getElementById('drawer'), scrim=document.getElementById('scrim');
+  function openDrawer(){ drawer.classList.add('open'); scrim.classList.add('show'); }
+  function closeDrawer(){ drawer.classList.remove('open'); scrim.classList.remove('show'); }
+  document.getElementById('bagBtn').addEventListener('click',openDrawer);
+  document.getElementById('drawerClose').addEventListener('click',closeDrawer);
+  scrim.addEventListener('click',closeDrawer);
+  document.getElementById('checkoutBtn').addEventListener('click',function(){
+    showToast('Demo checkout — no order was placed');
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeDrawer(); });
+  renderBag();
+})();
+</script>
+</body>
+</html>
